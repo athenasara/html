@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <style>
+.green-box {
+  width: 200px;
+  height: 50px;
+  background-color: green;
+  border: 1px solid white;
+  border-radius:10px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.green-box:hover {
+background-color: darkgreen;
+}
+    </style>
+</head>
+<body>
+<div>
+    <h1>Upload New File</h1>
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="file"/>
+        <br><br>
+        <button type="submit" class="green-box">Transcribe</button>
+    </form>
+    {% if transcript!=""%}
+    <div id="speechtext">
+        <h1>Transcript</h1>
+        <p>{{transcript}}</p>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
